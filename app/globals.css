@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --warm-white: #FAFAF7;
+  --pale-sand: #F5F0EB;
+  --soft-oyster: #EDE8E3;
+  --nantucket-slate: #4A5568;
+  --driftwood: #8B7E74;
+  --ocean-mist: #94A3B8;
+  --weathered-gold: #C4A882;
+  --deep-charcoal: #2D3748;
+  --warm-gray: #718096;
+  --fog: #A0AEC0;
+  --sandy-edge: #E2DCD5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-warm-white: var(--warm-white);
+  --color-pale-sand: var(--pale-sand);
+  --color-soft-oyster: var(--soft-oyster);
+  --color-nantucket-slate: var(--nantucket-slate);
+  --color-driftwood: var(--driftwood);
+  --color-ocean-mist: var(--ocean-mist);
+  --color-weathered-gold: var(--weathered-gold);
+  --color-deep-charcoal: var(--deep-charcoal);
+  --color-warm-gray: var(--warm-gray);
+  --color-fog: var(--fog);
+  --color-sandy-edge: var(--sandy-edge);
+
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--warm-white);
+  color: var(--deep-charcoal);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--weathered-gold);
+  color: var(--warm-white);
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pale-sand);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ocean-mist);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--driftwood);
+}
+
+/* Animated text word wrapper */
+.word-wrapper {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.word-wrapper .word {
+  display: inline-block;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.word-wrapper .word.revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Section padding utility */
+.section-padding {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+/* Marquee animation fallback */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Chat panel slide-up animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--weathered-gold);
+  outline-offset: 2px;
 }
